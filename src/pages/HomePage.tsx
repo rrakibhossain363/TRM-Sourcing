@@ -12,6 +12,7 @@ import {
   Compass,
 } from "lucide-react";
 import { siteConfig } from "../data/siteConfig";
+import { ACCESSORY_CATEGORIES } from "../data/accessoriesCatalog";
 import { formatWhatsAppLink } from "../utils/siteLogic";
 import { SeoHead } from "../components/SeoHead";
 import { CrosshairFrame } from "../components/CrosshairFrame";
@@ -395,6 +396,27 @@ export function HomePage() {
                       </li>
                     ))}
                   </ul>
+
+                  {activeDivision.id === "trims" && (
+                    <div className="pt-2">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5A5A62]">
+                        Accessory Categories
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {ACCESSORY_CATEGORIES.filter(
+                          (cat) => cat.id !== "all"
+                        ).map((cat) => (
+                          <Link
+                            key={cat.id}
+                            to={`/products?category=${cat.id}`}
+                            className="inline-flex min-h-[38px] items-center border border-[#D6D6D0] bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#141416] hover:border-[#141416] hover:bg-[#141416] hover:text-white transition-colors"
+                          >
+                            {cat.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div>

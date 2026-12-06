@@ -80,3 +80,53 @@ export function validateQuoteForm(input: QuoteFormInput): {
     errors: result.errors,
   };
 }
+
+/**
+ * Resolves a ?category= query parameter against an explicit allowlist,
+ * defaulting safely to "all" for unrecognized or empty inputs.
+ */
+export function resolveAccessoryCategoryParam<T extends string>(
+  rawParam: string | null | undefined,
+  allowedIds: readonly T[]
+): T | "all" {
+  if (!rawParam) return "all";
+  const normalized = rawParam.trim().toLowerCase();
+  const match = allowedIds.find((id) => id === normalized);
+  return match ?? "all";
+}
+
+/**
+ * Filters accessory catalog items by category id.
+ */
+export function filterAccessoriesByCategory<
+  T extends { categoryId: string },
+>(items: readonly T[], categoryId: string): T[] {
+  if (categoryId === "all") {
+    return [...items];
+  }
+  return items.filter((item) => item.categoryId === categoryId);
+}
+
+/**
+ * Maps a product catalog category label onto one of the validated QUOTE_CATEGORIES options.
+ */
+export function mapAccessoryCategoryToQuoteCategory(
+  rawCategory: string | null | undefined,
+  quoteCategories: readonly string[]
+): string {
+  const fallback = quoteCategories[0] ?? "Garment Accessories & Trims";
+  if (!rawCategory) return fallback;
+  const normalized = rawCategory.trim().toLowerCase();
+  if (normalized.includes("branding") || normalized.includes("label")) {
+    return (
+      quoteCategories.find((c) => c === "Woven Labels & Hang Tags") ?? fallback
+    );
+  }
+  if (normalized.includes("hardware") || normalized.includes("closure")) {
+    return (
+      quoteCategories.find((c) => c === "Buttons, Zippers & Hardware") ??
+      fallback
+    );
+  }
+  return fallback;
+}

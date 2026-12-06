@@ -2,14 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { siteConfig } from "../data/siteConfig.ts";
 import {
+  ACCESSORY_CATEGORIES,
+  ACCESSORIES_CATALOG,
+} from "../data/accessoriesCatalog.ts";
+import {
   getVerifiedStats,
   formatWhatsAppLink,
   formatTelLink,
   isRouteActive,
   validateQuoteForm,
   isSafeExternalUrl,
+  resolveAccessoryCategoryParam,
+  filterAccessoriesByCategory,
+  mapAccessoryCategoryToQuoteCategory,
 } from "./siteLogic.ts";
 import {
+  QUOTE_CATEGORIES,
   sanitizeTextInput,
   containsSuspiciousMarkup,
   validateAndSanitizeInquiry,
@@ -115,3 +123,53 @@ test("security helpers block script/HTML payloads, object operator payloads, and
   assert.equal(isSafeExternalUrl("data:text/html,<script>"), false);
   assert.equal(isSafeExternalUrl("//evil.example/phish"), false);
 });
+
+test("accessory catalog category resolution and filtering match prototype counts", () => {
+  const allowedIds = ACCESSORY_CATEGORIES.map((c) => c.id);
+
+  assert.equal(resolveAccessoryCategoryParam(null, allowedIds), "all");
+  assert.equal(
+    resolveAccessoryCategoryParam("<script>alert(1)</script>", allowedIds),
+    "all"
+  );
+  assert.equal(
+    resolveAccessoryCategoryParam("TRIMS-WEBBING", allowedIds),
+    "trims-webbing"
+  );
+
+  assert.equal(filterAccessoriesByCategory(ACCESSORIES_CATALOG, "all").length, 16);
+  assert.equal(
+    filterAccessoriesByCategory(ACCESSORIES_CATALOG, "branding-labeling").length,
+    3
+  );
+  assert.equal(
+    filterAccessoriesByCategory(ACCESSORIES_CATALOG, "trims-webbing").length,
+    5
+  );
+  assert.equal(
+    filterAccessoriesByCategory(ACCESSORIES_CATALOG, "hardware-closure").length,
+    3
+  );
+  assert.equal(
+    filterAccessoriesByCategory(ACCESSORIES_CATALOG, "packaging-tapes").length,
+    4
+  );
+  assert.equal(
+    filterAccessoriesByCategory(ACCESSORIES_CATALOG, "fashion-accessories").length,
+    1
+  );
+
+  assert.equal(
+    mapAccessoryCategoryToQuoteCategory("Branding & Labeling", QUOTE_CATEGORIES),
+    "Woven Labels & Hang Tags"
+  );
+  assert.equal(
+    mapAccessoryCategoryToQuoteCategory("Hardware & Closure", QUOTE_CATEGORIES),
+    "Buttons, Zippers & Hardware"
+  );
+  assert.equal(
+    mapAccessoryCategoryToQuoteCategory("Packaging & Tapes", QUOTE_CATEGORIES),
+    "Garment Accessories & Trims"
+  );
+});
+

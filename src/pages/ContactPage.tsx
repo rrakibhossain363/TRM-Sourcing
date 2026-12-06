@@ -13,6 +13,7 @@ import { siteConfig } from "../data/siteConfig";
 import {
   formatTelLink,
   formatWhatsAppLink,
+  mapAccessoryCategoryToQuoteCategory,
   validateQuoteForm,
   type QuoteFormErrors,
 } from "../utils/siteLogic";
@@ -26,18 +27,33 @@ import { Card } from "../components/ui/card";
 
 export function ContactPage() {
   const location = useLocation();
-  const state = location.state as { requestedDocument?: string } | null;
+  const state = location.state as {
+    requestedDocument?: string;
+    requestedItem?: string;
+    requestedCategory?: string;
+  } | null;
 
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [category, setCategory] = useState<string>(QUOTE_CATEGORIES[0]);
-  const [message, setMessage] = useState(
-    state?.requestedDocument
-      ? `Please share ${state.requestedDocument} with our team.`
-      : ""
+  const [category, setCategory] = useState<string>(() =>
+    mapAccessoryCategoryToQuoteCategory(
+      state?.requestedCategory,
+      QUOTE_CATEGORIES
+    )
   );
+  const [message, setMessage] = useState(() => {
+    if (state?.requestedItem) {
+      return `Requesting quote and sampling details for: ${state.requestedItem}${
+        state.requestedCategory ? ` (${state.requestedCategory})` : ""
+      }.`;
+    }
+    if (state?.requestedDocument) {
+      return `Please share ${state.requestedDocument} with our team.`;
+    }
+    return "";
+  });
   // Anti-bot honeypot field (kept visually hidden and empty for real users)
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<QuoteFormErrors>({});

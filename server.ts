@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express, {
@@ -87,7 +88,7 @@ function isSameOriginMutation(req: Request): boolean {
 
 function buildCspHeader(prod: boolean): string {
   const scriptSrc = prod ? "'self'" : "'self' 'unsafe-inline'";
-  const connectSrc = prod ? "'self'" : "'self' ws://localhost:* ws://127.0.0.1:*";
+  const connectSrc = prod ? "'self'" : "'self' ws: wss:";
   return [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
@@ -104,6 +105,7 @@ function buildCspHeader(prod: boolean): string {
 
 async function startServer() {
   const app = express();
+  const httpServer = http.createServer(app);
 
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
@@ -209,8 +211,14 @@ async function startServer() {
 
   if (!isProduction) {
     const { createServer: createViteServer } = await import("vite");
+    const hmrDisabled = process.env.DISABLE_HMR === "true";
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: [".run.app", "localhost", ".localhost"],
+        ws: { server: httpServer },
+        hmr: hmrDisabled ? false : { server: httpServer },
+      },
       appType: "spa",
     });
     app.use(vite.middlewares);
@@ -256,7 +264,7 @@ async function startServer() {
     }
   );
 
-  app.listen(PORT, "0.0.0.0", () => {
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`TRM Sourcing server listening on port ${PORT}`);
   });
 }

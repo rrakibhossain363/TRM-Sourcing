@@ -1,52 +1,54 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Tag, Scissors, Package, Layers } from "lucide-react";
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import {
+  ACCESSORIES_CATALOG,
+  ACCESSORY_CATEGORIES,
+  type AccessoryCategoryId,
+  type AccessoryItem,
+} from "../data/accessoriesCatalog";
+import {
+  filterAccessoriesByCategory,
+  resolveAccessoryCategoryParam,
+} from "../utils/siteLogic";
 import { SeoHead } from "../components/SeoHead";
 import { PageHero } from "../components/PageHero";
-import { CrosshairFrame } from "../components/CrosshairFrame";
-import { FadeUp, LiftCard } from "../components/MotionPrimitives";
+import { AccessoryVisual } from "../components/AccessoryVisual";
+import { AccessoryDetailModal } from "../components/AccessoryDetailModal";
 import { Button } from "../components/ui/button";
-import { Card } from "../components/ui/card";
 
-const productCategories = [
-  {
-    number: "01",
-    title: "Woven, Printed & Heat-Transfer Labels",
-    description:
-      "Main brand labels, size tabs, satin and cotton care labels, and tagless heat-transfer applications matched to Pantone references.",
-    icon: Tag,
-  },
-  {
-    number: "02",
-    title: "Hang Tags, Price Tickets & Packaging",
-    description:
-      "Kraft, coated, and embossed paper hang tags, string locks, barcode stickers, polybags, and export carton markings.",
-    icon: Package,
-  },
-  {
-    number: "03",
-    title: "Buttons, Zippers & Metal Hardware",
-    description:
-      "Snap fasteners, metal eyelets, rivets, corozo/polyester buttons, and nylon, vislon, or metal zippers for knit and woven garments.",
-    icon: Layers,
-  },
-  {
-    number: "04",
-    title: "Elastics, Drawcords & Sewing Threads",
-    description:
-      "Woven and knitted elastic waistbands, cotton and polyester tipped drawcords, twill tapes, and color-matched sewing threads.",
-    icon: Scissors,
-  },
-];
+const ALLOWED_CATEGORY_IDS = ACCESSORY_CATEGORIES.map((c) => c.id);
 
 export function ProductsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedItem, setSelectedItem] = useState<AccessoryItem | null>(null);
+
+  const activeCategory: AccessoryCategoryId = resolveAccessoryCategoryParam(
+    searchParams.get("category"),
+    ALLOWED_CATEGORY_IDS
+  );
+
+  const visibleItems = filterAccessoriesByCategory(
+    ACCESSORIES_CATALOG,
+    activeCategory
+  );
+
+  function handleSelectCategory(categoryId: AccessoryCategoryId) {
+    if (categoryId === "all") {
+      setSearchParams({}, { replace: true });
+    } else {
+      setSearchParams({ category: categoryId }, { replace: true });
+    }
+  }
+
   return (
     <>
       <SeoHead path="/products" />
       <PageHero
-        kicker="Product Portfolio"
+        kicker="Garment Accessories Catalog"
         titlePrefix="Garment Trims &"
         titleAccent="Accessories"
-        description="A curated overview of garment accessories, trims, and packaging components sourced by TRM Sourcing in Dhaka. Full technical specifications are prepared per buyer BOM."
+        description="Browse branding labels, woven trims, hardware closures, export packaging, and fashion accessories sourced in Dhaka."
         breadcrumbLabel="Products"
         actions={
           <Button asChild variant="accent" size="lg">
@@ -58,37 +60,89 @@ export function ProductsPage() {
         }
       />
 
-      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-12">
-        <FadeUp>
-          <CrosshairFrame className="rounded-3xl bg-white">
-            <div className="p-6 sm:p-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-              {productCategories.map((cat) => {
-                const Icon = cat.icon;
-                return (
-                  <LiftCard key={cat.number}>
-                    <Card className="h-full p-6 bg-[#F8F8F6]/70 border-[#E4E4E0] hover:border-[#141416]/25 transition-colors">
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3EE] text-[#C93B14] border border-[#F04E23]/15">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="font-display text-xs font-bold text-[#5A5A62] tabular-nums">
-                          {cat.number}
-                        </span>
-                      </div>
-                      <h2 className="mt-4 font-display text-xl font-bold text-[#141416]">
-                        {cat.title}
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-[#5A5A62]">
-                        {cat.description}
-                      </p>
-                    </Card>
-                  </LiftCard>
-                );
-              })}
-            </div>
-          </CrosshairFrame>
-        </FadeUp>
+      <section
+        aria-label="Garment accessories catalog"
+        className="mx-auto w-full max-w-7xl px-3 sm:px-6 pb-14 scroll-mt-24"
+      >
+        {/* Prototype Filter Tabs Bar */}
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="tablist"
+            aria-label="Filter accessories by category"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {ACCESSORY_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelectCategory(category.id)}
+                  className={`min-h-[44px] sm:min-h-[38px] border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F04E23] ${
+                    isActive
+                      ? "border-[#141416] bg-[#141416] text-white"
+                      : "border-[#D6D6D0] bg-white text-[#141416] hover:border-[#141416]"
+                  }`}
+                >
+                  {category.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-xs font-medium text-[#5A5A62] tabular-nums shrink-0">
+            Showing {visibleItems.length}{" "}
+            {visibleItems.length === 1 ? "accessory" : "accessories"}
+          </p>
+        </div>
+
+        {/* 4-Column Architectural Accessories Grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleItems.map((item) => (
+            <article
+              key={item.id}
+              className="group flex flex-col overflow-hidden border border-[#E4E4E0] bg-white transition-all hover:border-[#141416]/35 hover:shadow-[0_12px_28px_-16px_rgba(20,20,22,0.2)]"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#ECECE8] bg-[#F1F1EE]">
+                <AccessoryVisual
+                  item={item}
+                  className="transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#C93B14]">
+                  {item.categoryLabel}
+                </p>
+
+                <h2 className="mt-1.5 font-display text-[17px] font-bold leading-snug tracking-tight text-[#141416]">
+                  {item.title}
+                </h2>
+
+                <p className="mt-2 text-xs leading-relaxed text-[#5A5A62] line-clamp-3">
+                  {item.description}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedItem(item)}
+                  className="mt-auto pt-4 inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 self-start text-[11px] font-bold uppercase tracking-[0.08em] text-[#141416] hover:text-[#C93B14] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F04E23]"
+                >
+                  <span>View Details</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
+
+      <AccessoryDetailModal
+        item={selectedItem}
+        onClose={() => setSelectedItem(null)}
+      />
     </>
   );
 }
