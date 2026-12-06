@@ -54,64 +54,8 @@ export function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-3 sm:px-6 pt-3 sm:pt-5 pb-6 sm:pb-10">
         <FadeUp>
           <CrosshairFrame className="rounded-3xl trm-hero-surface">
-            {/* Architectural 4-Part Metadata Sub-Header Strip */}
-            <div className="grid grid-cols-2 items-center gap-3 border-b border-[#DCE4EE] px-4 py-3 sm:px-10 sm:py-4 md:grid-cols-4">
-              <div className="text-left">
-                <p className="font-display text-xs sm:text-sm font-bold leading-tight text-[#081B33]">
-                  Apparel &amp; Garment
-                  <span className="block text-[#526277] font-semibold">
-                    Accessories
-                  </span>
-                </p>
-              </div>
-
-              {/* Geometric Emblem Echoing the Slanted TRM Logo */}
-              <div className="hidden md:flex justify-center">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F4F7FA] border border-[#DCE4EE] shadow-[0_3px_0_#D5E0EE]"
-                >
-                  <svg
-                    width="22"
-                    height="18"
-                    viewBox="0 0 22 18"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M3 2H20L18.5 5H1.5L3 2Z" fill="#081B33" />
-                    <path d="M5.2 5H8.6L4.6 16H1.2L5.2 5Z" fill="#081B33" />
-                    <path d="M10.1 7H13.5L10.3 16H6.9L10.1 7Z" fill="#005CB9" />
-                    <path d="M15.1 7H18.5L15.3 16H11.9L15.1 7Z" fill="#081B33" />
-                  </svg>
-                </span>
-              </div>
-
-              <div className="hidden md:block text-left">
-                <p className="text-xs font-semibold text-[#081B33]">
-                  {siteConfig.locationShort}
-                  <span className="block font-normal text-[#526277]">
-                    {siteConfig.tagline}
-                  </span>
-                </p>
-              </div>
-
-              <div className="flex justify-end">
-                <Button
-                  asChild
-                  variant="accent"
-                  size="sm"
-                  className="min-h-[40px] px-4 sm:px-5"
-                >
-                  <Link to="/contact">
-                    <span>Request Quote</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-
             {/* Hero Headline + Studio Gallery */}
-            <div className="px-4 pt-5 pb-6 sm:px-10 sm:pt-7 sm:pb-9">
+            <div className="px-4 pt-6 pb-6 sm:px-10 sm:pt-9 sm:pb-9">
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12 lg:items-end">
                 <div className="lg:col-span-8">
                   <p className="text-xs font-semibold tracking-[0.06em] text-[#005CB9]">

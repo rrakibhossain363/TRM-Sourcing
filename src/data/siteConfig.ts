@@ -32,7 +32,7 @@ export const siteConfig = {
   logoImage: "/assets/aistudio/trm_sourcing_logo_a89ad5e3.jpg",
   proprietor: {
     name: "Rakib Hossain",
-    role: "Proprietor",
+    role: "Founder",
     linkedin: "https://www.linkedin.com/in/rakibhossain363",
     photo: "/assets/aistudio/20251215_171320_cc98786b.jpg",
   },
@@ -82,7 +82,7 @@ export const siteConfig = {
         {
           label: "Owner Profile",
           path: "/owner",
-          description: "Leadership profile for Proprietor Rakib Hossain",
+          description: "Leadership profile for Founder Rakib Hossain",
         },
         {
           label: "Projects",
@@ -242,11 +242,11 @@ export const siteConfig = {
         "Physical trim cards, lab dips, and hand-feel swatches are signed off by your team before bulk manufacturing begins—eliminating shade or dimension surprises.",
     },
     {
-      id: "direct-proprietor-access",
+      id: "direct-founder-access",
       step: "02",
       title: "Direct Leadership Accountability",
       description:
-        "Every inquiry and order goes directly to our Dhaka merchandising desk led by Proprietor Rakib Hossain, keeping communication fast, honest, and accountable.",
+        "Every inquiry and order goes directly to our Dhaka merchandising desk led by Founder Rakib Hossain, keeping communication fast, honest, and accountable.",
     },
     {
       id: "proactive-visibility",
@@ -276,7 +276,7 @@ export const siteConfig = {
     {
       id: "story-owner",
       kicker: "Leadership",
-      title: "Meet Proprietor Rakib Hossain",
+      title: "Meet Founder Rakib Hossain",
       summary:
         "Learn about the founder leading daily buyer coordination, vendor selection, and quality follow-up from Mohammadpur, Dhaka.",
       ctaLabel: "View Owner Profile",
@@ -442,7 +442,7 @@ export const siteConfig = {
     "/owner": {
       title: "Owner Profile — Rakib Hossain | TRM Sourcing",
       description:
-        "Meet Rakib Hossain, Proprietor of TRM Sourcing in Dhaka, Bangladesh. Connect directly by email or WhatsApp for apparel and accessories sourcing.",
+        "Meet Rakib Hossain, Founder of TRM Sourcing in Dhaka, Bangladesh. Connect directly by email or WhatsApp for apparel and accessories sourcing.",
     },
     "/projects": {
       title: "Projects — Initiatives & Ventures | TRM Sourcing",

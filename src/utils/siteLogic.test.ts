@@ -230,4 +230,16 @@ test("buildInquiryMailtoUrl and buildFormSubmitPayload include recipient, replyT
   assert.equal(payload._template, "table");
 });
 
-
+test("leadership config uses Founder rather than Proprietor", () => {
+  assert.equal(siteConfig.proprietor.role, "Founder");
+  assert.equal(JSON.stringify(siteConfig).toLowerCase().includes("proprietor") && siteConfig.proprietor.role.toLowerCase().includes("proprietor"), false);
+  assert.equal(
+    siteConfig.companyStoryHighlights.some((item) => /proprietor/i.test(item.title + item.summary)),
+    false
+  );
+  assert.equal(
+    siteConfig.clientGuarantees.some((item) => /proprietor/i.test(item.title + item.description)),
+    false
+  );
+  assert.equal(/proprietor/i.test(siteConfig.seo["/owner"].description), false);
+});

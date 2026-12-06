@@ -44,7 +44,7 @@ export function CompanyPage() {
           <>
             <Button asChild variant="accent" size="lg">
               <Link to="/owner">
-                <span>Meet the Proprietor</span>
+                <span>Meet the Founder</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
@@ -148,7 +148,7 @@ export function CompanyPage() {
         </FadeUp>
       </section>
 
-      {/* Proprietor Spotlight & Discovery Links */}
+      {/* Founder Spotlight & Discovery Links */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-12">
         <FadeUp>
           <div className="rounded-3xl trm-3d-dark-panel text-white p-6 sm:p-10">
