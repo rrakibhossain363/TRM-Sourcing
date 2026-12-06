@@ -33,10 +33,10 @@ export function AccessoryVisual({
     <div
       role="img"
       aria-label={item.imageAlt}
-      className={`flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#F3F2EE] to-[#E6E4DD] p-4 text-center ${className}`}
+      className={`flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#F4F7FA] to-[#E2EAF3] p-4 text-center ${className}`}
     >
-      <Package className="h-7 w-7 text-[#5A5A62]" aria-hidden="true" />
-      <span className="font-display text-xs font-bold tracking-tight text-[#141416]">
+      <Package className="h-7 w-7 text-[#526277]" aria-hidden="true" />
+      <span className="font-display text-xs font-bold tracking-tight text-[#081B33]">
         {item.title}
       </span>
     </div>

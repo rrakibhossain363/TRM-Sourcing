@@ -20,7 +20,7 @@ function CrosshairMark({ position }: { position: "tl" | "tr" | "bl" | "br" }) {
     <span
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute z-10 flex h-3.5 w-3.5 items-center justify-center text-[#141416]/35 select-none",
+        "pointer-events-none absolute z-10 flex h-3.5 w-3.5 items-center justify-center text-[#081B33]/35 select-none",
         positionClasses
       )}
     >
@@ -53,7 +53,7 @@ export function CrosshairFrame({
   showCorners = true,
 }: CrosshairFrameProps) {
   return (
-    <div className={cn("relative border border-[#E4E4E0]", className)}>
+    <div className={cn("relative border border-[#DCE4EE]", className)}>
       {showCorners && (
         <>
           <CrosshairMark position="tl" />

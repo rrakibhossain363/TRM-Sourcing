@@ -4,6 +4,7 @@ import { SeoHead } from "../components/SeoHead";
 import { PageHero } from "../components/PageHero";
 import { CrosshairFrame } from "../components/CrosshairFrame";
 import { FadeUp } from "../components/MotionPrimitives";
+import { Spatial3DCard } from "../components/three/Spatial3DCard";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 
@@ -37,44 +38,50 @@ export function ProjectBlackSoldierFlyPage() {
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-12">
         <FadeUp>
-          <CrosshairFrame className="rounded-3xl bg-white">
+          <CrosshairFrame className="rounded-3xl trm-editorial-card">
             <div className="p-6 sm:p-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              <Card className="p-6 bg-[#F8F8F6]/70 border-[#E4E4E0]">
-                <span className="font-display text-xs font-bold text-[#C93B14] tabular-nums">
-                  01
-                </span>
-                <h2 className="mt-2 font-display text-lg font-bold text-[#141416]">
-                  Organic Stream Diversion
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#5A5A62]">
-                  Diverting clean pre-consumer organic byproducts away from open
-                  disposal into controlled bioconversion trays.
-                </p>
-              </Card>
-              <Card className="p-6 bg-[#F8F8F6]/70 border-[#E4E4E0]">
-                <span className="font-display text-xs font-bold text-[#C93B14] tabular-nums">
-                  02
-                </span>
-                <h2 className="mt-2 font-display text-lg font-bold text-[#141416]">
-                  Circular Resource Output
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#5A5A62]">
-                  Converting organic biomass into alternative feed protein and
-                  nutrient-rich frass for local agricultural use.
-                </p>
-              </Card>
-              <Card className="p-6 bg-[#F8F8F6]/70 border-[#E4E4E0]">
-                <span className="font-display text-xs font-bold text-[#C93B14] tabular-nums">
-                  03
-                </span>
-                <h2 className="mt-2 font-display text-lg font-bold text-[#141416]">
-                  Bangladesh Context
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#5A5A62]">
-                  Designed around practical, modular operations suited to
-                  Bangladesh's climate and agricultural supply chains.
-                </p>
-              </Card>
+              <Spatial3DCard className="h-full">
+                <Card className="h-full p-6 bg-[#F4F7FA]/75 hover:border-[#005CB9]/35 transition-colors">
+                  <span className="font-display text-xs font-bold text-[#005CB9] tabular-nums">
+                    01
+                  </span>
+                  <h2 className="mt-2 font-display text-lg font-bold text-[#081B33]">
+                    Organic Stream Diversion
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526277]">
+                    Diverting clean pre-consumer organic byproducts away from open
+                    disposal into controlled bioconversion trays.
+                  </p>
+                </Card>
+              </Spatial3DCard>
+              <Spatial3DCard className="h-full">
+                <Card className="h-full p-6 bg-[#F4F7FA]/75 hover:border-[#005CB9]/35 transition-colors">
+                  <span className="font-display text-xs font-bold text-[#005CB9] tabular-nums">
+                    02
+                  </span>
+                  <h2 className="mt-2 font-display text-lg font-bold text-[#081B33]">
+                    Circular Resource Output
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526277]">
+                    Converting organic biomass into alternative feed protein and
+                    nutrient-rich frass for local agricultural use.
+                  </p>
+                </Card>
+              </Spatial3DCard>
+              <Spatial3DCard className="h-full">
+                <Card className="h-full p-6 bg-[#F4F7FA]/75 hover:border-[#005CB9]/35 transition-colors">
+                  <span className="font-display text-xs font-bold text-[#005CB9] tabular-nums">
+                    03
+                  </span>
+                  <h2 className="mt-2 font-display text-lg font-bold text-[#081B33]">
+                    Bangladesh Context
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526277]">
+                    Designed around practical, modular operations suited to
+                    Bangladesh's climate and agricultural supply chains.
+                  </p>
+                </Card>
+              </Spatial3DCard>
             </div>
           </CrosshairFrame>
         </FadeUp>

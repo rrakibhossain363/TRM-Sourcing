@@ -130,3 +130,57 @@ export function mapAccessoryCategoryToQuoteCategory(
   }
   return fallback;
 }
+
+export interface InquiryDispatchInput {
+  referenceId: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  category: string;
+  message: string;
+}
+
+/**
+ * Builds a pre-filled mailto: link for direct inquiry submission to TRM Sourcing.
+ */
+export function buildInquiryMailtoUrl(
+  recipientEmail: string,
+  input: InquiryDispatchInput
+): string {
+  const subject = `Quote Request (${input.referenceId}): ${input.category}`;
+  const body = [
+    `Reference ID: ${input.referenceId}`,
+    `Name: ${input.name}`,
+    `Company / Factory: ${input.company || "Not provided"}`,
+    `Business Email: ${input.email}`,
+    `Contact / WhatsApp: ${input.phone || "Not provided"}`,
+    `Category: ${input.category}`,
+    "",
+    "Specifications & Quantities:",
+    input.message,
+  ].join("\n");
+
+  return `mailto:${recipientEmail}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Builds the structured FormSubmit AJAX payload forwarded to trmsourcing@gmail.com.
+ */
+export function buildFormSubmitPayload(input: InquiryDispatchInput): Record<string, string> {
+  return {
+    name: input.name,
+    company: input.company || "Not provided",
+    email: input.email,
+    phone: input.phone || "Not provided",
+    category: input.category,
+    referenceId: input.referenceId,
+    message: input.message,
+    _subject: `TRM Sourcing Inquiry (${input.referenceId}): ${input.category}`,
+    _replyto: input.email,
+    _template: "table",
+    _captcha: "false",
+  };
+}

@@ -8,12 +8,20 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import { validateAndSanitizeInquiry } from "./src/utils/security.ts";
+import nodemailer from "nodemailer";
+import {
+  validateAndSanitizeInquiry,
+  type SanitizedInquiryPayload,
+} from "./src/utils/security.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const isProduction = process.env.NODE_ENV === "production";
 const PORT = Number(process.env.PORT) || 3000;
+const INQUIRY_RECIPIENT =
+  process.env.INQUIRY_RECIPIENT_EMAIL?.trim() || "trmsourcing@gmail.com";
+const DATA_DIR = path.resolve(__dirname, "data");
+const INQUIRY_LOG_FILE = path.resolve(DATA_DIR, "inquiries.jsonl");
 
 interface RateBucket {
   count: number;
@@ -68,6 +76,15 @@ function checkRateLimit(ip: string): {
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
+function isLoopbackHost(host: string): boolean {
+  const hostname = host.split(":")[0]?.toLowerCase() ?? "";
+  return (
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "0.0.0.0"
+  );
+}
+
 function isSameOriginMutation(req: Request): boolean {
   const origin = req.headers.origin;
   if (!origin) {
@@ -75,15 +92,121 @@ function isSameOriginMutation(req: Request): boolean {
   }
   try {
     const parsedOrigin = new URL(origin);
-    const expectedHost =
-      (typeof req.headers["x-forwarded-host"] === "string"
-        ? req.headers["x-forwarded-host"].split(",")[0].trim()
-        : req.headers.host) || "";
-    if (!expectedHost) return false;
-    return parsedOrigin.host === expectedHost;
+    const originHost = parsedOrigin.host.toLowerCase();
+    const expectedHosts = new Set<string>();
+
+    const forwardedHost = req.headers["x-forwarded-host"];
+    if (typeof forwardedHost === "string") {
+      for (const h of forwardedHost.split(",")) {
+        const clean = h.trim().toLowerCase();
+        if (clean) expectedHosts.add(clean);
+      }
+    }
+
+    if (typeof req.headers.host === "string" && req.headers.host.trim()) {
+      expectedHosts.add(req.headers.host.trim().toLowerCase());
+    }
+
+    if (process.env.APP_URL) {
+      try {
+        expectedHosts.add(new URL(process.env.APP_URL).host.toLowerCase());
+      } catch {
+        // Ignore malformed APP_URL
+      }
+    }
+
+    if (expectedHosts.has(originHost)) {
+      return true;
+    }
+
+    // Allow Cloud Run / reverse-proxy requests targeting the internal loopback container host
+    const reqHost = req.headers.host?.trim().toLowerCase() || "";
+    if (
+      isLoopbackHost(reqHost) &&
+      (parsedOrigin.hostname.endsWith(".run.app") ||
+        isLoopbackHost(parsedOrigin.hostname))
+    ) {
+      return true;
+    }
+
+    return req.headers["sec-fetch-site"] === "same-origin";
   } catch {
     return false;
   }
+}
+
+function persistInquiryRecord(
+  referenceId: string,
+  payload: SanitizedInquiryPayload,
+  receivedAt: string
+): void {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const record = {
+      referenceId,
+      receivedAt,
+      name: payload.name,
+      company: payload.company,
+      email: payload.email,
+      phone: payload.phone,
+      category: payload.category,
+      message: payload.message,
+    };
+    fs.appendFileSync(
+      INQUIRY_LOG_FILE,
+      `${JSON.stringify(record)}\n`,
+      "utf8"
+    );
+  } catch {
+    // Non-fatal if container filesystem is read-only
+  }
+}
+
+async function trySendViaSmtp(
+  referenceId: string,
+  payload: SanitizedInquiryPayload
+): Promise<boolean> {
+  const smtpUser =
+    process.env.SMTP_USER?.trim() || process.env.GMAIL_USER?.trim();
+  const smtpPass =
+    process.env.SMTP_PASS?.trim() || process.env.GMAIL_APP_PASSWORD?.trim();
+  if (!smtpUser || !smtpPass) {
+    return false;
+  }
+
+  const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+  const smtpPort = Number(process.env.SMTP_PORT) || 465;
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpPort === 465,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
+
+  const lines = [
+    `Reference ID: ${referenceId}`,
+    `Category: ${payload.category}`,
+    `Name: ${payload.name}`,
+    `Company / Factory: ${payload.company || "Not provided"}`,
+    `Business Email: ${payload.email}`,
+    `Buyer Phone / WhatsApp: ${payload.phone || "Not provided"}`,
+    "",
+    "Specifications & Quantities:",
+    payload.message,
+  ];
+
+  await transporter.sendMail({
+    from: `"TRM Sourcing Website" <${smtpUser}>`,
+    to: INQUIRY_RECIPIENT,
+    replyTo: payload.email,
+    subject: `Quote Inquiry (${referenceId}): ${payload.category} — ${payload.name}`,
+    text: lines.join("\n"),
+  });
+
+  return true;
 }
 
 function buildCspHeader(prod: boolean): string {
@@ -157,7 +280,7 @@ async function startServer() {
   });
 
   // Hardened quote inquiry endpoint
-  app.post("/api/inquiries", (req: Request, res: Response) => {
+  app.post("/api/inquiries", async (req: Request, res: Response) => {
     if (!isSameOriginMutation(req)) {
       res.status(403).json({ error: "Cross-origin inquiry requests are blocked." });
       return;
@@ -195,12 +318,29 @@ async function startServer() {
     const dateTag = new Date().toISOString().slice(0, 10).replace(/-/g, "");
     const suffix = crypto.randomBytes(3).toString("hex").toUpperCase();
     const referenceId = `TRM-${dateTag}-${suffix}`;
+    const receivedAt = new Date().toISOString();
+
+    persistInquiryRecord(referenceId, validation.sanitized, receivedAt);
+
+    let emailStatus: "sent_via_smtp" | "forward_via_client" =
+      "forward_via_client";
+    try {
+      const sent = await trySendViaSmtp(referenceId, validation.sanitized);
+      if (sent) {
+        emailStatus = "sent_via_smtp";
+      }
+    } catch {
+      // Fall back cleanly to client-side FormSubmit forwarding
+      emailStatus = "forward_via_client";
+    }
 
     res.status(201).json({
       ok: true,
       referenceId,
       category: validation.sanitized.category,
-      receivedAt: new Date().toISOString(),
+      receivedAt,
+      emailStatus,
+      recipientEmail: INQUIRY_RECIPIENT,
     });
   });
 

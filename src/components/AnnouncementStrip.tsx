@@ -3,7 +3,7 @@ import { siteConfig } from "../data/siteConfig";
 export function AnnouncementStrip() {
   return (
     <div
-      className="w-full bg-[#141416] text-white border-b border-white/10"
+      className="w-full bg-[#081B33] text-white border-b border-white/10"
       role="region"
       aria-label="Company announcement"
     >

@@ -1,38 +1,37 @@
 import { Link } from "react-router-dom";
-import { Download, FileText, Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { SeoHead } from "../components/SeoHead";
 import { PageHero } from "../components/PageHero";
 import { CrosshairFrame } from "../components/CrosshairFrame";
 import { FadeUp } from "../components/MotionPrimitives";
+import { Spatial3DCard } from "../components/three/Spatial3DCard";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 
 const downloadableResources = [
   {
-    title: "Trade GoalsBD Project Report",
-    format: "PDF · 66 Pages",
-    description:
-      "Full BBA Finance project report by Rakib Hossain on developing an AI-powered retail stock trading system using machine learning and sentiment analysis.",
-    directUrl: "/assets/aistudio/Trade_GoalsBD_c6ae00cb.pdf",
-    downloadName: "Trade_GoalsBD_Report.pdf",
-  },
-  {
     title: "TRM Sourcing Company Profile",
     format: "On Request · PDF",
     description:
-      "Overview of Dhaka operations, sourcing categories, and direct contact details for merchandising teams.",
+      "Overview of Dhaka merchandising operations, garment accessory categories, and direct contact channels.",
   },
   {
     title: "Garment Accessories BOM Checklist",
     format: "On Request · Specification Sheet",
     description:
-      "Structured worksheet covering label dimensions, Pantone codes, fastener finishes, and packing quantities.",
+      "Structured worksheet covering woven label dimensions, Pantone color codes, fastener finishes, and packing quantities.",
   },
   {
     title: "Sample & Lead-Time Request Template",
-    format: "On Request · Inquiry Form",
+    format: "On Request · Email",
     description:
-      "Standard format for submitting proto sample requests and bulk production target dates.",
+      "Standard inquiry format for submitting proto sample requests, lab dip approvals, and bulk target dates.",
+  },
+  {
+    title: "Trim Shade & Quality Approval Guide",
+    format: "On Request · Specification Sheet",
+    description:
+      "Pre-production strike-off and inline inspection reference designed to keep buyers aligned before dispatch.",
   },
 ];
 
@@ -44,49 +43,34 @@ export function DownloadsPage() {
         kicker="Resources"
         titlePrefix="Downloads &"
         titleAccent="Specification Sheets"
-        description="Access available project reports directly or request our company profile, trim specification checklists, and inquiry templates from our Dhaka team."
+        description="Request our company profile, garment trim specification checklists, quality guides, and sample templates directly from our Dhaka merchandising team."
         breadcrumbLabel="Downloads"
       />
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-12">
         <FadeUp>
-          <CrosshairFrame className="rounded-3xl bg-white">
+          <CrosshairFrame className="rounded-3xl trm-editorial-card">
             <div className="p-6 sm:p-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
               {downloadableResources.map((doc) => (
-                <Card
-                  key={doc.title}
-                  className="p-6 bg-[#F8F8F6]/70 border-[#E4E4E0] flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3EE] text-[#C93B14] border border-[#F04E23]/15 shrink-0">
-                        <FileText className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="text-xs font-medium text-[#5A5A62]">
-                        {doc.format}
-                      </span>
+                <Spatial3DCard key={doc.title} className="h-full">
+                  <Card className="h-full p-6 bg-[#F4F7FA]/75 flex flex-col justify-between hover:border-[#005CB9]/35 transition-colors">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDF4FC] text-[#005CB9] border border-[#005CB9]/20 shadow-[0_3px_0_rgba(0,92,185,0.16)] shrink-0">
+                          <FileText className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="text-xs font-medium text-[#526277]">
+                          {doc.format}
+                        </span>
+                      </div>
+                      <h2 className="mt-4 font-display text-lg font-bold text-[#081B33]">
+                        {doc.title}
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-[#526277]">
+                        {doc.description}
+                      </p>
                     </div>
-                    <h2 className="mt-4 font-display text-lg font-bold text-[#141416]">
-                      {doc.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5A5A62]">
-                      {doc.description}
-                    </p>
-                  </div>
-                  <div className="mt-6">
-                    {doc.directUrl ? (
-                      <Button asChild variant="accent" size="sm" className="w-full">
-                        <a
-                          href={doc.directUrl}
-                          download={doc.downloadName}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Download PDF</span>
-                        </a>
-                      </Button>
-                    ) : (
+                    <div className="mt-6">
                       <Button asChild variant="glass" size="sm" className="w-full">
                         <Link
                           to="/contact"
@@ -96,9 +80,9 @@ export function DownloadsPage() {
                           <span>Request Document</span>
                         </Link>
                       </Button>
-                    )}
-                  </div>
-                </Card>
+                    </div>
+                  </Card>
+                </Spatial3DCard>
               ))}
             </div>
           </CrosshairFrame>

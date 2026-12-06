@@ -30,10 +30,10 @@ export function VerifiedStatChips({ className }: VerifiedStatChipsProps) {
           key={stat.id}
           className="trm-editorial-card rounded-2xl px-4 py-2.5 text-left"
         >
-          <div className="font-display text-lg font-extrabold tracking-tight text-[#141416] tabular-nums">
+          <div className="font-display text-lg font-extrabold tracking-tight text-[#081B33] tabular-nums">
             {stat.value}
           </div>
-          <div className="text-xs font-medium text-[#5A5A62]">{stat.label}</div>
+          <div className="text-xs font-medium text-[#526277]">{stat.label}</div>
         </div>
       ))}
     </div>

@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BrainCircuit,
-  Download,
   GraduationCap,
   ShieldCheck,
   Smartphone,
@@ -12,11 +11,10 @@ import { siteConfig } from "../data/siteConfig";
 import { SeoHead } from "../components/SeoHead";
 import { PageHero } from "../components/PageHero";
 import { CrosshairFrame } from "../components/CrosshairFrame";
-import { FadeUp, LiftCard } from "../components/MotionPrimitives";
+import { FadeUp } from "../components/MotionPrimitives";
+import { Spatial3DCard } from "../components/three/Spatial3DCard";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
-
-const REPORT_PDF_PATH = "/assets/aistudio/Trade_GoalsBD_c6ae00cb.pdf";
 
 const corePillars = [
   {
@@ -102,7 +100,7 @@ export function ProjectTradeGoalsBdPage() {
     <>
       <SeoHead path="/projects/trade-goalsbd" />
       <PageHero
-        kicker="Project Report · East West University · BBA in Finance (Dec 2025)"
+        kicker="Project Overview · East West University · BBA in Finance (Dec 2025)"
         titlePrefix="Trade GoalsBD —"
         titleAccent="AI-Powered Stock Trading System"
         description={`Prepared by ${siteConfig.proprietor.name} (Dept. of Business Administration, East West University), Trade GoalsBD explores an AI-driven retail investment and financial education platform tailored for Bangladesh using machine learning and sentiment analysis.`}
@@ -116,17 +114,10 @@ export function ProjectTradeGoalsBdPage() {
               </Link>
             </Button>
             <Button asChild variant="accent" size="default">
-              <a
-                href={REPORT_PDF_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/contact"
+                state={{ requestedItem: "Trade GoalsBD Project Discussion" }}
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>View Full Report (PDF)</span>
-              </a>
-            </Button>
-            <Button asChild variant="default" size="default">
-              <Link to="/contact">
                 <span>Discuss Project</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -138,13 +129,13 @@ export function ProjectTradeGoalsBdPage() {
       {/* Core Pillars */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-8">
         <FadeUp>
-          <CrosshairFrame className="rounded-3xl bg-white">
+          <CrosshairFrame className="rounded-3xl trm-editorial-card">
             <div className="p-6 sm:p-10">
               <div className="max-w-2xl mb-7">
-                <p className="text-xs font-semibold tracking-[0.06em] text-[#C93B14]">
+                <p className="text-xs font-semibold tracking-[0.06em] text-[#005CB9]">
                   System Concept
                 </p>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141416]">
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#081B33]">
                   Accessibility, Education &amp; Explainable AI
                 </h2>
               </div>
@@ -153,24 +144,24 @@ export function ProjectTradeGoalsBdPage() {
                 {corePillars.map((pillar) => {
                   const Icon = pillar.icon;
                   return (
-                    <LiftCard key={pillar.number}>
-                      <Card className="h-full p-6 bg-[#F8F8F6]/70 border-[#E4E4E0]">
+                    <Spatial3DCard key={pillar.number} className="h-full">
+                      <Card className="h-full p-6 bg-[#F4F7FA]/75 hover:border-[#005CB9]/35 transition-colors">
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3EE] text-[#C93B14] border border-[#F04E23]/15">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDF4FC] text-[#005CB9] border border-[#005CB9]/20 shadow-[0_3px_0_rgba(0,92,185,0.16)]">
                             <Icon className="h-5 w-5" aria-hidden="true" />
                           </span>
-                          <span className="font-display text-xs font-bold text-[#5A5A62] tabular-nums">
+                          <span className="font-display text-xs font-bold text-[#526277] tabular-nums">
                             {pillar.number}
                           </span>
                         </div>
-                        <h3 className="mt-4 font-display text-lg font-bold text-[#141416]">
+                        <h3 className="mt-4 font-display text-lg font-bold text-[#081B33]">
                           {pillar.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#5A5A62]">
+                        <p className="mt-2 text-sm leading-relaxed text-[#526277]">
                           {pillar.description}
                         </p>
                       </Card>
-                    </LiftCard>
+                    </Spatial3DCard>
                   );
                 })}
               </div>
@@ -179,19 +170,19 @@ export function ProjectTradeGoalsBdPage() {
         </FadeUp>
       </section>
 
-      {/* Primary Survey Insights (Dark Charcoal Panel) */}
+      {/* Primary Survey Insights (Deep Logo Navy 3D Panel) */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-8">
         <FadeUp>
-          <div className="rounded-3xl bg-[#141416] text-white px-6 py-10 sm:px-12 sm:py-12 shadow-[0_24px_60px_-18px_rgba(20,20,22,0.45)] border border-white/10">
+          <div className="rounded-3xl trm-3d-dark-panel text-white px-6 py-10 sm:px-12 sm:py-12">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-4 space-y-3">
-                <p className="text-xs font-semibold tracking-[0.06em] text-[#FF7A55]">
+                <p className="text-xs font-semibold tracking-[0.06em] text-[#60A5FA]">
                   Empirical Survey · 58 Respondents
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white text-balance">
                   Key Research Findings from Bangladesh
                 </h2>
-                <p className="text-sm leading-relaxed text-[#C4C4CC]">
+                <p className="text-sm leading-relaxed text-[#C7D3E3]">
                   Survey data collected from digitally connected young adults
                   (predominantly ages 18–30) highlights strong smartphone
                   readiness alongside clear knowledge, trust, and minimum-ticket
@@ -205,13 +196,13 @@ export function ProjectTradeGoalsBdPage() {
                     key={item.label}
                     className="rounded-2xl bg-white/[0.05] border border-white/12 p-5"
                   >
-                    <div className="font-display text-3xl font-extrabold text-[#FF7A55] tabular-nums">
+                    <div className="font-display text-3xl font-extrabold text-[#60A5FA] tabular-nums">
                       {item.metric}
                     </div>
                     <h3 className="mt-2 font-display text-base font-bold text-white">
                       {item.label}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#C4C4CC]">
+                    <p className="mt-1 text-sm leading-relaxed text-[#C7D3E3]">
                       {item.detail}
                     </p>
                   </div>
@@ -225,13 +216,13 @@ export function ProjectTradeGoalsBdPage() {
       {/* Traditional Brokerage vs Trade GoalsBD + Compliance & Architecture */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pt-4 pb-12">
         <FadeUp>
-          <CrosshairFrame className="rounded-3xl bg-white">
+          <CrosshairFrame className="rounded-3xl trm-editorial-card">
             <div className="p-6 sm:p-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7 space-y-4">
-                <p className="text-xs font-semibold tracking-[0.06em] text-[#C93B14]">
+                <p className="text-xs font-semibold tracking-[0.06em] text-[#005CB9]">
                   Model Comparison
                 </p>
-                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#141416]">
+                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081B33]">
                   Traditional Brokerage vs. Trade GoalsBD
                 </h2>
 
@@ -240,20 +231,20 @@ export function ProjectTradeGoalsBdPage() {
                   {comparisonRows.map((row) => (
                     <div
                       key={row.feature}
-                      className="rounded-2xl border border-[#E4E4E0] bg-[#F8F8F6]/70 p-4 space-y-2"
+                      className="rounded-2xl border border-[#DCE4EE] bg-[#F4F7FA]/70 p-4 space-y-2"
                     >
-                      <p className="font-display text-sm font-bold text-[#141416]">
+                      <p className="font-display text-sm font-bold text-[#081B33]">
                         {row.feature}
                       </p>
                       <div className="grid grid-cols-1 gap-1.5 text-xs">
-                        <p className="text-[#5A5A62]">
-                          <span className="font-semibold text-[#141416]">
+                        <p className="text-[#526277]">
+                          <span className="font-semibold text-[#081B33]">
                             Traditional:{" "}
                           </span>
                           {row.traditional}
                         </p>
-                        <p className="text-[#141416]">
-                          <span className="font-semibold text-[#C93B14]">
+                        <p className="text-[#081B33]">
+                          <span className="font-semibold text-[#005CB9]">
                             Trade GoalsBD:{" "}
                           </span>
                           {row.tradeGoals}
@@ -264,29 +255,29 @@ export function ProjectTradeGoalsBdPage() {
                 </div>
 
                 {/* Desktop Table */}
-                <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#E4E4E0] bg-white">
+                <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#DCE4EE] bg-white">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#F6F6F4] text-[#141416] font-display text-xs uppercase tracking-wider">
+                    <thead className="bg-[#F4F7FA] text-[#081B33] font-display text-xs uppercase tracking-wider">
                       <tr>
                         <th className="px-4 py-3 font-bold">Feature</th>
                         <th className="px-4 py-3 font-bold">
                           Traditional Brokerage
                         </th>
-                        <th className="px-4 py-3 font-bold text-[#C93B14]">
+                        <th className="px-4 py-3 font-bold text-[#005CB9]">
                           Trade GoalsBD
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E4E4E0]">
+                    <tbody className="divide-y divide-[#DCE4EE]">
                       {comparisonRows.map((row) => (
                         <tr key={row.feature}>
-                          <td className="px-4 py-3 font-semibold text-[#141416]">
+                          <td className="px-4 py-3 font-semibold text-[#081B33]">
                             {row.feature}
                           </td>
-                          <td className="px-4 py-3 text-[#5A5A62]">
+                          <td className="px-4 py-3 text-[#526277]">
                             {row.traditional}
                           </td>
-                          <td className="px-4 py-3 font-medium text-[#141416]">
+                          <td className="px-4 py-3 font-medium text-[#081B33]">
                             {row.tradeGoals}
                           </td>
                         </tr>
@@ -297,23 +288,23 @@ export function ProjectTradeGoalsBdPage() {
               </div>
 
               <div className="lg:col-span-5 space-y-4">
-                <p className="text-xs font-semibold tracking-[0.06em] text-[#C93B14]">
+                <p className="text-xs font-semibold tracking-[0.06em] text-[#005CB9]">
                   Governance &amp; Stack
                 </p>
-                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#141416]">
+                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081B33]">
                   Regulatory &amp; Technical Blueprint
                 </h2>
-                <Card className="p-5 bg-[#F8F8F6]/70 border-[#E4E4E0] space-y-3">
+                <Card className="p-5 bg-[#F4F7FA]/70 border-[#DCE4EE] space-y-3">
                   <div className="flex items-start gap-3">
                     <ShieldCheck
-                      className="h-5 w-5 text-[#F04E23] shrink-0 mt-0.5"
+                      className="h-5 w-5 text-[#005CB9] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="font-display text-sm font-bold text-[#141416]">
+                      <h3 className="font-display text-sm font-bold text-[#081B33]">
                         Bangladesh Regulatory Alignment
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#5A5A62]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#526277]">
                         Mapped against BSEC licensing/TREC partnerships, DSE
                         &amp; CSE T+2 settlement rules, Bangladesh Bank MFS
                         integration (bKash, Nagad, BEFTN/RTGS), and BFIU digital
@@ -323,11 +314,11 @@ export function ProjectTradeGoalsBdPage() {
                   </div>
                 </Card>
 
-                <Card className="p-5 bg-[#F8F8F6]/70 border-[#E4E4E0] space-y-2">
-                  <h3 className="font-display text-sm font-bold text-[#141416]">
+                <Card className="p-5 bg-[#F4F7FA]/70 border-[#DCE4EE] space-y-2">
+                  <h3 className="font-display text-sm font-bold text-[#081B33]">
                     Proposed Architecture
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#5A5A62]">
+                  <p className="text-xs leading-relaxed text-[#526277]">
                     Microservices backend (Node.js + Python analytics pipeline),
                     React Native &amp; PWA mobile-first frontend, PostgreSQL,
                     MongoDB, Redis caching, and TLS 1.3 / AES-256 data
@@ -335,13 +326,13 @@ export function ProjectTradeGoalsBdPage() {
                   </p>
                   <div className="pt-2">
                     <Button asChild variant="glass" size="sm" className="w-full">
-                      <a
-                        href={REPORT_PDF_PATH}
-                        download="Trade_GoalsBD_Report.pdf"
+                      <Link
+                        to="/contact"
+                        state={{ requestedItem: "Trade GoalsBD Project Inquiry" }}
                       >
-                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Download Full Report (PDF)</span>
-                      </a>
+                        <span>Inquire About Trade GoalsBD</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
                     </Button>
                   </div>
                 </Card>

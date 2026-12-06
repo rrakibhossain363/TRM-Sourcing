@@ -2,20 +2,20 @@
 
 @theme {
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-accent: #f04e23;
-  --color-brand-accent-dark: #d93e14;
-  --color-brand-ink: #141416;
-  --color-brand-muted: #5a5a62;
-  --color-brand-canvas: #f6f6f4;
-  --color-brand-hairline: #e4e4e0;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-accent: #005cb9;
+  --color-brand-accent-dark: #004494;
+  --color-brand-ink: #081b33;
+  --color-brand-muted: #526277;
+  --color-brand-canvas: #f4f7fa;
+  --color-brand-hairline: #dce4ee;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #141416;
-    background-color: #f6f6f4;
+    color: #081b33;
+    background-color: #f4f7fa;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -37,26 +37,47 @@
 }
 
 .trm-page-canvas {
-  background-color: #f6f6f4;
-  background-image: radial-gradient(
-    circle at 50% 0%,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(246, 246, 244, 1) 62%
-  );
+  background-color: #f4f7fa;
+  background-image:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(244, 247, 250, 0.96) 58%,
+      rgba(232, 238, 246, 1) 100%
+    ),
+    linear-gradient(to right, rgba(8, 27, 51, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 27, 51, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
 }
 
 .trm-hero-surface {
   background-color: #ffffff;
+  border-bottom: 3px solid #cfdbe9;
+  box-shadow:
+    0 24px 54px -26px rgba(8, 27, 51, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .trm-editorial-card {
   background-color: #ffffff;
-  border: 1px solid #e4e4e0;
-  box-shadow: 0 12px 34px -20px rgba(20, 20, 22, 0.12);
+  border: 1px solid #dce4ee;
+  border-bottom: 3px solid #cbd7e6;
+  box-shadow:
+    0 18px 42px -22px rgba(8, 27, 51, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.trm-3d-dark-panel {
+  background: radial-gradient(circle at 18% 0%, #0e2b4d 0%, #071629 74%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 4px solid #040d18;
+  box-shadow:
+    0 28px 65px -20px rgba(4, 13, 24, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .trm-accent-gradient-text {
-  background: linear-gradient(135deg, #f04e23 0%, #ff6b42 55%, #c93b14 100%);
+  background: linear-gradient(135deg, #005cb9 0%, #1d7ae0 55%, #004494 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

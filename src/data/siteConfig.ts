@@ -34,16 +34,14 @@ export const siteConfig = {
     name: "Rakib Hossain",
     role: "Proprietor",
     linkedin: "https://www.linkedin.com/in/rakibhossain363",
+    photo: "/assets/aistudio/20251215_171320_cc98786b.jpg",
   },
   contact: {
-    phone1: "+8801722063010",
-    phone1Display: "+88 01722 063 010",
-    phone1Whatsapp: true,
-    phone2: "+8801568081814",
-    phone2Display: "+88 01568 081 814",
+    whatsappUrl: "https://wa.me/8801722063010",
+    whatsappEnabled: true,
     email: "trmsourcing@gmail.com",
     address:
-      "35/A, Road-04, Block-A, Monsurabad Housing, Adabor, Mohammadpur, Dhaka-1207, Bangladesh",
+      "Monsurabad Housing, Adabor, Mohammadpur, Dhaka-1207, Bangladesh",
     linkedin: "https://www.linkedin.com/in/rakibhossain363",
   },
   // Only stats with verified: true are rendered on the UI.
@@ -235,6 +233,74 @@ export const siteConfig = {
       ctaPath: "/projects",
     },
   ],
+  clientGuarantees: [
+    {
+      id: "pre-production-approval",
+      step: "01",
+      title: "Sample Approval Before Bulk",
+      description:
+        "Physical trim cards, lab dips, and hand-feel swatches are signed off by your team before bulk manufacturing begins—eliminating shade or dimension surprises.",
+    },
+    {
+      id: "direct-proprietor-access",
+      step: "02",
+      title: "Direct Leadership Accountability",
+      description:
+        "Every inquiry and order goes directly to our Dhaka merchandising desk led by Proprietor Rakib Hossain, keeping communication fast, honest, and accountable.",
+    },
+    {
+      id: "proactive-visibility",
+      step: "03",
+      title: "Transparent Progress Updates",
+      description:
+        "We share clear production checkpoints from strike-off to carton packing so buyers and factory floor planners stay aligned on every delivery milestone.",
+    },
+    {
+      id: "specification-precision",
+      step: "04",
+      title: "Tailored Cost & Spec Matching",
+      description:
+        "Whether matching a buyer tech pack or proposing lower-impact material substitutes, we align durability tolerances and unit pricing to your order goals.",
+    },
+  ],
+  companyStoryHighlights: [
+    {
+      id: "story-company",
+      kicker: "Who We Are",
+      title: "Inside TRM Sourcing Dhaka",
+      summary:
+        "Discover our sourcing philosophy, how we bridge international apparel buyers with Bangladesh trim producers, and why Trust, Reliability, and Quality guide every shipment.",
+      ctaLabel: "Read Our Story",
+      path: "/company",
+    },
+    {
+      id: "story-owner",
+      kicker: "Leadership",
+      title: "Meet Proprietor Rakib Hossain",
+      summary:
+        "Learn about the founder leading daily buyer coordination, vendor selection, and quality follow-up from Mohammadpur, Dhaka.",
+      ctaLabel: "View Owner Profile",
+      path: "/owner",
+    },
+    {
+      id: "story-catalog",
+      kicker: "16 Trim Lines",
+      title: "Explore the Accessories Catalog",
+      summary:
+        "Inspect detailed specifications across woven labels, metal hardware, elastic webbings, export cartons, and biodegradable packaging.",
+      ctaLabel: "Browse 16 Accessories",
+      path: "/products",
+    },
+    {
+      id: "story-projects",
+      kicker: "Beyond Trims",
+      title: "Special Sustainability & AI Projects",
+      summary:
+        "See our wider work in circular organic bioconversion (Black Soldier Fly) and AI-assisted retail finance research (Trade GoalsBD).",
+      ctaLabel: "Explore Initiatives",
+      path: "/projects",
+    },
+  ],
   projects: [
     {
       slug: "black-soldier-fly",
@@ -250,8 +316,106 @@ export const siteConfig = {
       title: "Trade GoalsBD",
       category: "FinTech & AI Research",
       summary:
-        "Development of an AI-powered retail stock trading system for Bangladesh using machine learning, sentiment analysis, ৳100 micro-investing, and step-by-step investor education.",
-      reportPdf: "/assets/aistudio/Trade_GoalsBD_c6ae00cb.pdf",
+        "Research concept for an AI-powered retail stock trading system in Bangladesh using machine learning, sentiment analysis, ৳100 micro-investing, and step-by-step investor education.",
+    },
+  ],
+  sustainableHeroImage: "/src/assets/images/hero_sustainable_textiles_1796139955132.jpg",
+  galleryItems: [
+    {
+      id: "gal-trims-flatlay",
+      category: "Studio & QC",
+      title: "Garment Trims & Hardware",
+      caption: "Woven labels, metal fasteners, zippers, and sewing threads",
+      image: "/src/assets/images/hero_garment_trims_1796139954963.jpg",
+      alt: "Woven apparel labels, brushed metal snap buttons, zipper, and indigo thread spools on travertine",
+    },
+    {
+      id: "gal-qc-inspection",
+      category: "Studio & QC",
+      title: "Quality Inspection & Merchandising",
+      caption: "Inline fabric verification, gauge checks, and swatch matching",
+      image: "/src/assets/images/hero_apparel_inspection_1796139955418.jpg",
+      alt: "Quality specialist inspecting folded knitwear and textile swatches with precision calipers",
+    },
+    {
+      id: "gal-sustainable-trims",
+      category: "Packaging & Eco",
+      title: "Natural & Lower-Impact Trims",
+      caption: "Organic cotton tapes, natural wood buttons, and kraft paper hang tags",
+      image: "/src/assets/images/hero_sustainable_textiles_1796139955132.jpg",
+      alt: "Organic cotton roll, wooden four-hole buttons, kraft hang tags, and brass-tipped cotton drawcord",
+    },
+    {
+      id: "gal-labels-elastics",
+      category: "Branding & Labels",
+      title: "Labels, Tags & Elastics Studio",
+      caption: "Hang tags, satin care labels, woven elastics, and eyelets",
+      image: "/src/assets/images/division_packaging_trims_1796139956046.jpg",
+      alt: "Embossed paper hang tags, care labels, woven elastic bands, and metal eyelets",
+    },
+    {
+      id: "gal-patches",
+      category: "Branding & Labels",
+      title: "Rubber & Leather Patches",
+      caption: "Molded PVC, stitched leather, twill badges, and metal plates",
+      image: "/src/assets/images/patches_studio_photo_1796582552213.jpg",
+      alt: "Stitched brown leather patch, molded black PVC rubber patch, woven twill badge, and brushed metal plate on dark slate",
+    },
+    {
+      id: "gal-hang-tags",
+      category: "Branding & Labels",
+      title: "Embossed Kraft & Matte Hang Tags",
+      caption: "Heavyweight board tags strung with waxed cord and brass safety pins",
+      image: "/src/assets/images/hang_tags_studio.jpg",
+      alt: "Kraft board and matte black embossed garment hang tags strung with waxed cotton cords and brass safety pins",
+    },
+    {
+      id: "gal-zippers",
+      category: "Trims & Hardware",
+      title: "Zipper, Sliders & Pullers",
+      caption: "Nylon coil, vislon, and brass teeth with custom puller hardware",
+      image: "/src/assets/images/zippers_studio_photo_1796582552659.jpg",
+      alt: "Six parallel nylon coil, molded vislon, and brass tooth zippers with ring and bar metal pullers on travertine",
+    },
+    {
+      id: "gal-buttons-rivets",
+      category: "Trims & Hardware",
+      title: "Buttons & Metal Rivets",
+      caption: "Corozo, horn, mother-of-pearl, antique brass tack buttons, and rivets",
+      image: "/src/assets/images/buttons_studio_photo_1796582554038.jpg",
+      alt: "Rows of horn, corozo nut, chalk white, mother-of-pearl, antique brass tack buttons, and copper rivets",
+    },
+    {
+      id: "gal-jacquard-elastic",
+      category: "Trims & Hardware",
+      title: "Jacquard & Woven Elastics",
+      caption: "Multi-color patterned waistbands and branded activewear trims",
+      image: "/src/assets/images/jacquard_elastic_studio.jpg",
+      alt: "Coiled rolls of striped navy, burgundy, black, and white jacquard elastic waistband trim",
+    },
+    {
+      id: "gal-drawstrings",
+      category: "Trims & Hardware",
+      title: "Drawstrings & Twill Tapes",
+      caption: "Dyed cotton cords finished with polished metal aglets",
+      image: "/src/assets/images/drawstring_twill_studio.jpg",
+      alt: "Dyed cotton drawstrings finished with polished metal aglet tips next to rolled twill tapes",
+    },
+    {
+      id: "gal-biodegradable-poly",
+      category: "Packaging & Eco",
+      title: "Biodegradable Garment Poly Bags",
+      caption: "Frosted lower-impact apparel packing bags with custom handling marks",
+      image: "/src/assets/images/biodegradable_poly_studio.jpg",
+      alt: "Folded frosted translucent biodegradable garment packaging polybags with minimalist leaf print",
+    },
+    {
+      id: "gal-export-cartons",
+      category: "Packaging & Eco",
+      title: "Export Corrugated Cartons",
+      caption: "Heavy-duty kraft shipping cartons sized for garment dispatch",
+      image: "/src/assets/images/carton_box_studio.jpg",
+      alt: "Assembled brown kraft corrugated export carton box resting atop flat stacked cartons",
     },
   ],
   seo: {
@@ -263,27 +427,27 @@ export const siteConfig = {
     "/products": {
       title: "Products — Garment Accessories & Trims | TRM Sourcing",
       description:
-        "Explore garment accessories, woven labels, hang tags, zippers, buttons, elastics, and packaging sourced by TRM Sourcing in Dhaka, Bangladesh.",
+        "Explore 16 garment accessory categories including woven labels, hang tags, zippers, buttons, elastics, and packaging sourced by TRM Sourcing in Dhaka.",
     },
     "/applications": {
       title: "Applications — Apparel & Industrial Uses | TRM Sourcing",
       description:
-        "Discover how TRM Sourcing supports knitwear, woven garments, denim, and outerwear manufacturing lines with tailored trims and apparel sourcing.",
+        "Discover how TRM Sourcing supports knitwear, denim, woven shirts, outerwear, and export packing lines with tailored trims and sourcing oversight.",
     },
     "/company": {
       title: "About Company — TRM Sourcing | Dhaka, Bangladesh",
       description:
-        "Learn about TRM Sourcing, our Dhaka operations, and our commitment to Trust, Reliability, and Quality in apparel and accessories sourcing.",
+        "Learn about TRM Sourcing in Mohammadpur, Dhaka, our client satisfaction standards, and our commitment to Trust, Reliability, and Quality.",
     },
     "/owner": {
       title: "Owner Profile — Rakib Hossain | TRM Sourcing",
       description:
-        "Meet Rakib Hossain, Proprietor of TRM Sourcing in Dhaka, Bangladesh. Connect directly for apparel and garment accessories sourcing.",
+        "Meet Rakib Hossain, Proprietor of TRM Sourcing in Dhaka, Bangladesh. Connect directly by email or WhatsApp for apparel and accessories sourcing.",
     },
     "/projects": {
       title: "Projects — Initiatives & Ventures | TRM Sourcing",
       description:
-        "Explore dedicated ventures and initiatives associated with TRM Sourcing, including Black Soldier Fly and Trade GoalsBD.",
+        "Explore dedicated initiatives associated with TRM Sourcing, including Black Soldier Fly circular bioconversion and Trade GoalsBD research.",
     },
     "/projects/black-soldier-fly": {
       title: "Black Soldier Fly Project | TRM Sourcing",
@@ -293,27 +457,27 @@ export const siteConfig = {
     "/projects/trade-goalsbd": {
       title: "Trade GoalsBD — AI-Powered Stock Trading Project | TRM Sourcing",
       description:
-        "BBA Finance research project by Rakib Hossain on an AI-powered retail stock trading and financial education platform for Bangladesh using ML and sentiment analysis.",
+        "Research overview by Rakib Hossain on an AI-powered retail stock trading and financial education concept for Bangladesh using ML and sentiment analysis.",
     },
     "/sustainability": {
       title: "Sustainability — Responsible Sourcing | TRM Sourcing",
       description:
-        "Learn how TRM Sourcing approaches responsible material selection, waste reduction, and transparent supply-chain practices in Bangladesh.",
+        "Learn how TRM Sourcing approaches responsible trim selection, biodegradable packaging, and transparent mill documentation in Bangladesh.",
     },
     "/downloads": {
-      title: "Downloads — Catalogs & Specification Sheets | TRM Sourcing",
+      title: "Downloads — Specification Sheets & Templates | TRM Sourcing",
       description:
-        "Access TRM Sourcing company overview documents, trim specification checklists, and sourcing request templates.",
+        "Request TRM Sourcing company profile documents, garment accessories BOM checklists, color approval guides, and sample request templates.",
     },
     "/gallery": {
       title: "Gallery — Garment Trims & Studio Visuals | TRM Sourcing",
       description:
-        "Browse visuals of garment accessories, woven labels, metal hardware, and quality inspection workflows from TRM Sourcing.",
+        "Browse studio photography of woven labels, leather patches, zippers, buttons, elastics, export cartons, and quality inspection from TRM Sourcing.",
     },
     "/contact": {
       title: "Contact & Request Quote | TRM Sourcing",
       description:
-        "Contact TRM Sourcing in Dhaka, Bangladesh via WhatsApp, phone, email, or our quote request form for apparel and garment accessories sourcing.",
+        "Contact TRM Sourcing in Dhaka, Bangladesh by email at trmsourcing@gmail.com or via WhatsApp for apparel and garment accessories sourcing.",
     },
   } satisfies Record<string, PageMeta>,
 };

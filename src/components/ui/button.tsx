@@ -4,19 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F04E23] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-full text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005CB9] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer active:translate-y-[1.5px]",
   {
     variants: {
       variant: {
         default:
-          "bg-[#141416] text-white hover:bg-[#2A2A30] shadow-[0_8px_20px_-8px_rgba(20,20,22,0.35)]",
+          "bg-[#081B33] text-white border border-[#143359] shadow-[0_4px_0_#040E1C,0_10px_22px_-8px_rgba(8,27,51,0.42)] hover:bg-[#0F2A4D] active:shadow-[0_1px_0_#040E1C]",
         accent:
-          "bg-gradient-to-r from-[#FF6035] to-[#E04218] text-white hover:from-[#F04E23] hover:to-[#C93711] shadow-[0_10px_24px_-8px_rgba(240,78,35,0.45)]",
+          "bg-gradient-to-b from-[#0A6AD0] to-[#004D9E] text-white border border-[#3B93FF]/40 shadow-[0_4px_0_#00336E,0_12px_26px_-8px_rgba(0,92,185,0.46)] hover:from-[#005CB9] hover:to-[#004088] active:shadow-[0_1px_0_#00336E]",
         glass:
-          "bg-white text-[#141416] border border-[#E4E4E0] hover:border-[#141416]/35 hover:bg-[#F8F8F6] shadow-xs",
+          "bg-white text-[#081B33] border border-[#D4DFEC] shadow-[0_3px_0_#C2D1E3,0_8px_18px_-10px_rgba(8,27,51,0.14)] hover:border-[#005CB9]/40 hover:bg-[#F5F8FC] active:shadow-[0_1px_0_#C2D1E3]",
         outline:
-          "border border-[#141416]/20 bg-transparent text-[#141416] hover:bg-white",
-        ghost: "text-[#141416] hover:bg-[#141416]/5 hover:text-[#141416]",
+          "border border-[#081B33]/25 bg-transparent text-[#081B33] hover:bg-white shadow-[0_2px_0_rgba(8,27,51,0.08)]",
+        ghost: "text-[#081B33] hover:bg-[#081B33]/5 hover:text-[#081B33]",
       },
       size: {
         default: "min-h-[44px] sm:min-h-0 sm:h-10 px-5 py-2",

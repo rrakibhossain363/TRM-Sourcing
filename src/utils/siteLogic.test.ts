@@ -15,6 +15,8 @@ import {
   resolveAccessoryCategoryParam,
   filterAccessoriesByCategory,
   mapAccessoryCategoryToQuoteCategory,
+  buildInquiryMailtoUrl,
+  buildFormSubmitPayload,
 } from "./siteLogic.ts";
 import {
   QUOTE_CATEGORIES,
@@ -38,12 +40,15 @@ test("getVerifiedStats returns only stats with verified: true", () => {
   assert.equal(result[0].id, "b");
 });
 
-test("formatWhatsAppLink strips + and spaces for phone1", () => {
-  assert.equal(
-    formatWhatsAppLink(siteConfig.contact.phone1),
-    "https://wa.me/8801722063010"
-  );
-  assert.equal(formatTelLink(siteConfig.contact.phone2), "tel:+8801568081814");
+test("whatsappUrl uses wa.me hyperlink without exposing phone fields in siteConfig.contact", () => {
+  assert.equal(siteConfig.contact.whatsappUrl, "https://wa.me/8801722063010");
+  assert.equal(formatWhatsAppLink("+8801722063010"), "https://wa.me/8801722063010");
+  assert.equal(formatTelLink("+8801568081814"), "tel:+8801568081814");
+  assert.equal("phone1Display" in siteConfig.contact, false);
+  assert.equal("phone2Display" in siteConfig.contact, false);
+  assert.equal(siteConfig.contact.address.includes("35/A"), false);
+  assert.equal(siteConfig.contact.address.includes("Road-04"), false);
+  assert.equal(siteConfig.contact.address.includes("Block-A"), false);
 });
 
 test("isRouteActive detects root, subpaths, and Company dropdown children", () => {
@@ -172,4 +177,57 @@ test("accessory catalog category resolution and filtering match prototype counts
     "Garment Accessories & Trims"
   );
 });
+
+import {
+  resolve3DFinishId,
+  resolveCameraPresetId,
+  mapCategoryTo3DModelKey,
+  computeExplodedOffset,
+  stepDampedValue,
+} from "../three/presets.ts";
+
+test("3D preset resolution, category model mapping, and damping math stay deterministic", () => {
+  assert.equal(resolve3DFinishId("gunmetal"), "gunmetal");
+  assert.equal(resolve3DFinishId("copper"), "copper");
+  assert.equal(resolve3DFinishId("invalid-value"), "brass");
+
+  assert.equal(resolveCameraPresetId("top"), "top");
+  assert.equal(resolveCameraPresetId("macro"), "macro");
+  assert.equal(resolveCameraPresetId(undefined), "isometric");
+
+  assert.equal(
+    mapCategoryTo3DModelKey("hardware-closure"),
+    "hardware-closure"
+  );
+  assert.equal(mapCategoryTo3DModelKey("all"), "showroom-flatlay");
+  assert.equal(mapCategoryTo3DModelKey(null), "showroom-flatlay");
+
+  assert.equal(computeExplodedOffset(0.2, 0, 1), 0.2);
+  assert.equal(computeExplodedOffset(0.2, 2, 0), 0.2);
+  assert.ok(Math.abs(computeExplodedOffset(0.2, 2, 0.5, 0.3) - 0.5) < 1e-6);
+
+  const next = stepDampedValue(0, 1, 8, 0.05);
+  assert.ok(next > 0.25 && next < 0.45);
+});
+
+test("buildInquiryMailtoUrl and buildFormSubmitPayload include recipient, replyTo, and referenceId", () => {
+  const sample = {
+    referenceId: "TRM-20261206-ABC123",
+    name: "Amina Rahman",
+    company: "Dhaka Knit Ltd",
+    email: "amina@dhakaknit.example",
+    phone: "+8801700000000",
+    category: "Garment Accessories & Trims",
+    message: "Need 10,000 woven labels and hang tags.",
+  };
+  const mailto = buildInquiryMailtoUrl(siteConfig.contact.email, sample);
+  assert.ok(mailto.startsWith("mailto:trmsourcing@gmail.com?subject="));
+  assert.ok(mailto.includes("TRM-20261206-ABC123"));
+
+  const payload = buildFormSubmitPayload(sample);
+  assert.equal(payload._replyto, "amina@dhakaknit.example");
+  assert.equal(payload.referenceId, "TRM-20261206-ABC123");
+  assert.equal(payload._template, "table");
+});
+
 

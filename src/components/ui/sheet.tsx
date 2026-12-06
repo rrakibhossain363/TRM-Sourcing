@@ -15,7 +15,7 @@ const SheetOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-[#141416]/40 backdrop-blur-xs transition-opacity",
+      "fixed inset-0 z-50 bg-[#081B33]/45 backdrop-blur-xs transition-opacity",
       className
     )}
     {...props}
@@ -32,7 +32,7 @@ const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-0 right-0 z-50 flex h-full w-[86%] max-w-sm flex-col bg-white p-6 shadow-2xl border-l border-[#E4E4E0] focus:outline-none overflow-y-auto",
+        "fixed inset-y-0 right-0 z-50 flex h-full w-[86%] max-w-sm flex-col bg-white p-6 shadow-2xl border-l border-[#DCE4EE] focus:outline-none overflow-y-auto",
         className
       )}
       {...props}
@@ -40,7 +40,7 @@ const SheetContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close navigation menu"
-        className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#141416]/70 hover:bg-[#F6F6F4] hover:text-[#141416] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F04E23]"
+        className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#081B33]/70 hover:bg-[#F4F7FA] hover:text-[#081B33] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005CB9]"
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </DialogPrimitive.Close>
@@ -63,7 +63,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("font-display text-lg font-bold text-[#141416]", className)}
+    className={cn("font-display text-lg font-bold text-[#081B33]", className)}
     {...props}
   />
 ));
@@ -75,7 +75,7 @@ const SheetDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-xs text-[#5A5A62]", className)}
+    className={cn("text-xs text-[#526277]", className)}
     {...props}
   />
 ));

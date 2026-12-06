@@ -19,7 +19,7 @@ function ScrollToTop() {
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col overflow-x-clip trm-page-canvas text-[#141416]">
+      <div className="min-h-screen flex flex-col overflow-x-clip trm-page-canvas text-[#081B33]">
         <ScrollToTop />
         <AnnouncementStrip />
         <Navbar />

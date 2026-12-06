@@ -17,7 +17,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   if (imageSrc) {
     return (
-      <span className={cn("inline-flex items-center gap-2 shrink-0", className)}>
+      <span className={cn("inline-flex items-center gap-2.5 shrink-0", className)}>
         <span
           className={cn(
             "relative inline-flex items-center justify-center overflow-hidden shrink-0",
@@ -33,7 +33,7 @@ export function BrandLogo({
         </span>
         <span
           className={cn(
-            "font-display font-extrabold tracking-tight text-[#141416] whitespace-nowrap",
+            "font-display font-extrabold tracking-tight text-[#081B33] whitespace-nowrap",
             size === "sm" ? "text-sm" : "text-base sm:text-lg"
           )}
         >
@@ -46,7 +46,7 @@ export function BrandLogo({
   return (
     <span
       className={cn(
-        "inline-flex items-center font-display font-extrabold tracking-tight text-[#141416] whitespace-nowrap shrink-0",
+        "inline-flex items-center font-display font-extrabold tracking-tight text-[#081B33] whitespace-nowrap shrink-0",
         size === "sm" ? "text-base" : "text-lg",
         className
       )}
