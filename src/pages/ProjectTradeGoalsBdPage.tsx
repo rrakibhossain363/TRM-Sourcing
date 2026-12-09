@@ -8,8 +8,8 @@ import {
   Smartphone,
 } from "lucide-react";
 import { siteConfig } from "../data/siteConfig";
+import { founderPortfolio } from "../data/founderPortfolio";
 import { SeoHead } from "../components/SeoHead";
-import { PageHero } from "../components/PageHero";
 import { CrosshairFrame } from "../components/CrosshairFrame";
 import { FadeUp } from "../components/MotionPrimitives";
 import { Spatial3DCard } from "../components/three/Spatial3DCard";
@@ -99,32 +99,123 @@ export function ProjectTradeGoalsBdPage() {
   return (
     <>
       <SeoHead path="/projects/trade-goalsbd" />
-      <PageHero
-        kicker="Project Overview · East West University · BBA in Finance (Dec 2025)"
-        titlePrefix="Trade GoalsBD —"
-        titleAccent="AI-Powered Stock Trading System"
-        description={`Prepared by ${siteConfig.proprietor.name} (Dept. of Business Administration, East West University), Trade GoalsBD explores an AI-driven retail investment and financial education platform tailored for Bangladesh using machine learning and sentiment analysis.`}
-        breadcrumbLabel="Trade GoalsBD"
-        actions={
-          <>
-            <Button asChild variant="glass" size="default">
-              <Link to="/projects">
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>All Projects</span>
-              </Link>
-            </Button>
-            <Button asChild variant="accent" size="default">
-              <Link
-                to="/contact"
-                state={{ requestedItem: "Trade GoalsBD Project Discussion" }}
+
+      {/* Split Editorial Hero Featuring Bound Thesis Photo */}
+      <section className="mx-auto w-full max-w-7xl px-3 sm:px-6 pt-3 sm:pt-5 pb-8">
+        <FadeUp>
+          <CrosshairFrame className="rounded-3xl trm-hero-surface">
+            <div className="px-4 py-6 sm:px-10 sm:py-10">
+              <nav
+                aria-label="Breadcrumb"
+                className="flex flex-wrap items-center gap-2 text-xs text-[#526277]"
               >
-                <span>Discuss Project</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          </>
-        }
-      />
+                <Link
+                  to="/"
+                  className="hover:text-[#005CB9] transition-colors"
+                >
+                  Home
+                </Link>
+                <span aria-hidden="true">/</span>
+                <Link
+                  to="/projects"
+                  className="hover:text-[#005CB9] transition-colors"
+                >
+                  Projects
+                </Link>
+                <span aria-hidden="true">/</span>
+                <span className="font-semibold text-[#081B33]">
+                  Trade GoalsBD
+                </span>
+              </nav>
+
+              <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-7 space-y-5">
+                  <p className="text-xs font-semibold tracking-[0.06em] uppercase text-[#005CB9]">
+                    BBA Finance Capstone · East West University · Dec 2025
+                  </p>
+                  <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-[#081B33] text-balance">
+                    Trade GoalsBD —{" "}
+                    <span className="trm-accent-gradient-text">
+                      AI-Powered Stock Trading System
+                    </span>
+                  </h1>
+                  <p className="text-sm sm:text-base leading-relaxed text-[#526277] max-w-2xl">
+                    Prepared by {siteConfig.proprietor.name} (Major in Finance,
+                    Department of Business Administration, East West University,
+                    Dhaka), Trade GoalsBD investigates an AI-driven retail
+                    investment and financial education platform for Bangladesh
+                    combining machine learning, sentiment analysis, and
+                    cross-tabulated survey research.
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="rounded-xl border border-[#DCE4EE] bg-[#F4F7FA] p-3.5">
+                      <p className="font-semibold text-[#005CB9] uppercase tracking-[0.05em]">
+                        Academic Submission
+                      </p>
+                      <p className="mt-1 font-bold text-[#081B33]">
+                        Dept. of Business Administration · Dec 10, 2025
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-[#DCE4EE] bg-[#F4F7FA] p-3.5">
+                      <p className="font-semibold text-[#005CB9] uppercase tracking-[0.05em]">
+                        Methodology
+                      </p>
+                      <p className="mt-1 font-bold text-[#081B33]">
+                        58 Respondents · Descriptive Stats &amp; Cross-Tab
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-1 flex flex-wrap gap-3">
+                    <Button asChild variant="glass" size="default">
+                      <Link to="/projects">
+                        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                        <span>All Projects</span>
+                      </Link>
+                    </Button>
+                    <Button asChild variant="accent" size="default">
+                      <Link
+                        to="/contact"
+                        state={{ requestedItem: "Trade GoalsBD Project Discussion" }}
+                      >
+                        <span>Discuss Project</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                    <Button asChild variant="default" size="default">
+                      <Link to="/owner">Author Profile</Link>
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <Spatial3DCard depth="medium">
+                    <Card className="p-3.5 sm:p-5 bg-[#F4F7FA] space-y-3">
+                      <div className="overflow-hidden rounded-2xl border border-[#DCE4EE] bg-white aspect-[3/4]">
+                        <img
+                          src={founderPortfolio.hero.thesisPortrait}
+                          alt="Rakib Hossain seated with the bound East West University Trade GoalsBD project book"
+                          className="h-full w-full object-cover object-[50%_20%]"
+                        />
+                      </div>
+                      <div className="rounded-xl bg-white px-4 py-3 border border-[#DCE4EE]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#005CB9]">
+                          Submitted To Lecturer Nusrat Jahan Toma
+                        </p>
+                        <p className="mt-0.5 font-display text-sm font-bold text-[#081B33]">
+                          Author: {siteConfig.proprietor.name} · East West
+                          University
+                        </p>
+                      </div>
+                    </Card>
+                  </Spatial3DCard>
+                </div>
+              </div>
+            </div>
+          </CrosshairFrame>
+        </FadeUp>
+      </section>
 
       {/* Core Pillars */}
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-8">

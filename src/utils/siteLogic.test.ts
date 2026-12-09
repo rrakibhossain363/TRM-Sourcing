@@ -230,6 +230,8 @@ test("buildInquiryMailtoUrl and buildFormSubmitPayload include recipient, replyT
   assert.equal(payload._template, "table");
 });
 
+import { founderPortfolio } from "../data/founderPortfolio.ts";
+
 test("leadership config uses Founder rather than Proprietor", () => {
   assert.equal(siteConfig.proprietor.role, "Founder");
   assert.equal(JSON.stringify(siteConfig).toLowerCase().includes("proprietor") && siteConfig.proprietor.role.toLowerCase().includes("proprietor"), false);
@@ -243,3 +245,30 @@ test("leadership config uses Founder rather than Proprietor", () => {
   );
   assert.equal(/proprietor/i.test(siteConfig.seo["/owner"].description), false);
 });
+
+test("founderPortfolio stays consistent with CV details, privacy rules, and curated photos", () => {
+  assert.equal("cvPdfUrl" in founderPortfolio, false);
+  assert.equal("cvFileName" in founderPortfolio, false);
+  assert.equal("personalEmail" in founderPortfolio, false);
+  assert.equal("references" in founderPortfolio.toolsAndCerts, false);
+  assert.equal(founderPortfolio.offerings.length, 3);
+  assert.equal(founderPortfolio.featuredWork.length, 3);
+  assert.equal(founderPortfolio.photoStoryGallery.length, 14);
+  const weddingPhoto = founderPortfolio.photoStoryGallery.find(
+    (p) => p.image === "/assets/aistudio/IMG-20260525-WA0004_4333e2d0.jpg"
+  );
+  assert.equal(weddingPhoto?.category, "Family & Celebrations");
+  assert.match(weddingPhoto?.title ?? "", /Family Wedding Program/i);
+  const fianceLaughing = founderPortfolio.photoStoryGallery.find(
+    (p) => p.image === "/assets/aistudio/IMG_20260227_052620_191_081dac3a.webp"
+  );
+  assert.equal(fianceLaughing?.category, "Family & Celebrations");
+  assert.match(fianceLaughing?.caption ?? "", /fiancée/i);
+  const serialized = JSON.stringify(founderPortfolio);
+  assert.equal(/proprietor/i.test(serialized), false);
+  assert.equal(/\+880\d{7,}/.test(serialized), false);
+  assert.equal(/\bC?GPA\b/i.test(serialized), false);
+  assert.equal(serialized.includes("rrakibhossain363@gmail.com"), false);
+  assert.equal(serialized.includes("CV_Rakib_Hossain"), false);
+});
+
